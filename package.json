@@ -1,0 +1,18 @@
+{
+  "name": "financas-monorepo",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "prisma": "pnpm --filter financas-backend exec prisma generate",
+    "dev-backend": "pnpm --filter financas-backend start:dev",
+    "dev-frontend": "pnpm --filter financas-frontend dev",
+    "build": "pnpm --filter financas-frontend build && pnpm --filter financas-backend build",
+    "start-frontend": "pnpm --filter financas-frontend start",
+    "start-backend": "pnpm --filter financas-backend start",
+    "lint": "pnpm --filter financas-backend lint && pnpm --filter financas-frontend lint",
+    "test": "pnpm --filter financas-backend test && pnpm --filter financas-frontend test"
+  }
+}
